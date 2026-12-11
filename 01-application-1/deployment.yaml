@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx
-  namespace: nginx-gitops-demo
+  namespace: application-1
 spec:
   replicas: 2
   selector:
