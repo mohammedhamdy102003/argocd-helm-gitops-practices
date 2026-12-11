@@ -1,0 +1,20 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: application-1
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+    targetRevision: main
+    path: 01-application-1
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: application-1
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+
