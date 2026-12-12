@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: dev-project
+  namespace: argocd
+spec:
+  description: Dev Project
+  sourceRepos:
+    - https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+  destinations:
+    - namespace: application-1
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist: 
+    - group: '*'
+      kind: '*'

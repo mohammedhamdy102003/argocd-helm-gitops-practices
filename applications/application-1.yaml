@@ -5,7 +5,7 @@ metadata:
   name: application-1
   namespace: argocd
 spec:
-  project: default
+  project: dev-project
   source:
     repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
     targetRevision: main
