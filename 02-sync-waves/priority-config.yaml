@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: priority-config
+  namespace: sync-waves
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+data:
+  MESSAGE: "I am executed first"
