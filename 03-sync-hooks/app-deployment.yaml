@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hooks-demo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hooks-demo
+  template:
+    metadata:
+      labels:
+        app: hooks-demo
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
