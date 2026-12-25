@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: drift-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+    targetRevision: main
+    path: 04-gitops-fundamentals
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-lab
+  syncPolicy: {}
