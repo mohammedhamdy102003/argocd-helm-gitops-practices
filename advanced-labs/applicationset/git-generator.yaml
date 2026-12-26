@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: environments-git
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+        revision: main
+        directories:
+          - path: advanced-labs/applicationset/*
+
+  template:
+    metadata:
+      name: 'git-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'gitgen-{{.path.basename}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
