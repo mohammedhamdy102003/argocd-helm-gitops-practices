@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hooks-lab
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mohammedhamdy102003/argocd-helm-gitops-practices.git
+    targetRevision: main
+    path: advanced-labs/hooks
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hooks-lab
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
