@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: environment-info
+data:
+  environment: prod
+  message: "Managed by Argo CD ApplicationSet"
